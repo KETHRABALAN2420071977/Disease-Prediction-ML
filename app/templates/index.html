@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Healthcare</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Healthcare System</h1>
+
+    <form method="POST">
+
+        <h2>Patient Details</h2>
+
+        <div class="patient-details">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter Patient Name"
+                required
+            >
+
+            <input
+                type="number"
+                name="age"
+                placeholder="Enter Age"
+                required
+            >
+
+            <select name="gender" required>
+
+                <option value="">
+                    Select Gender
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Enter Phone Number"
+                required
+            >
+
+        </div>
+
+        <h2>Select Symptoms</h2>
+
+        <div class="symptom-box">
+
+            {% for symptom in symptoms %}
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    name="symptoms"
+                    value="{{ symptom }}"
+                >
+
+                {{ symptom }}
+
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">
+
+            Predict Disease
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

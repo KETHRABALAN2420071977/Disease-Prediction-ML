@@ -1,0 +1,7 @@
+Model,Training Accuracy,Testing Accuracy,Cross Validation Accuracy
+Logistic Regression,1.0,1.0,1.0
+Random Forest,1.0,1.0,1.0
+SVM,1.0,1.0,1.0
+KNN,0.9876543209876543,1.0,1.0
+Naive Bayes,1.0,0.9836065573770492,1.0
+Decision Tree,0.2139917695473251,0.19672131147540983,0.16453551912568307

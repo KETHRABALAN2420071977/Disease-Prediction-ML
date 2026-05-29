@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Doctors</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Doctors</h1>
+
+    {% for doctor in doctors %}
+
+    <div class="doctor-card">
+
+        <h2>{{ doctor.name }}</h2>
+
+        <h3>{{ doctor.specialist }}</h3>
+
+        <p>{{ doctor.hospital }}</p>
+
+        <button onclick="bookAppointment('{{ doctor.name }}')">
+
+            Book Appointment
+
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+    <div id="success-box">
+
+        <h2>
+            Appointment Booked Successfully ✅
+        </h2>
+
+        <p id="appointment-details"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+function bookAppointment(doctorName){
+
+    let today = new Date();
+
+    today.setDate(today.getDate() + 1);
+
+    let date =
+        today.toDateString();
+
+    let hours =
+        Math.floor(Math.random() * 8) + 10;
+
+    let minutes =
+        Math.random() > 0.5 ? "00" : "30";
+
+    let time =
+        hours + ":" + minutes;
+
+    document.getElementById(
+        "success-box"
+    ).style.display = "block";
+
+    document.getElementById(
+        "appointment-details"
+    ).innerHTML =
+
+    "Doctor: " + doctorName +
+    "<br><br>" +
+    "Date: " + date +
+    "<br><br>" +
+    "Time: " + time;
+
+}
+
+</script>
+
+</body>
+</html>
